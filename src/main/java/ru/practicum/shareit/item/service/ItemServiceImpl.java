@@ -7,6 +7,7 @@ import ru.practicum.shareit.item.model.Item;
 import ru.practicum.shareit.item.storage.ItemStorage;
 import ru.practicum.shareit.user.User;
 import ru.practicum.shareit.user.storage.UserStorage;
+
 import java.util.Collection;
 import java.util.Objects;
 
@@ -51,7 +52,9 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public Item findById(Long itemId) { return itemStorage.findById(itemId); }
+    public Item findById(Long itemId) {
+        return itemStorage.findById(itemId);
+    }
 
     @Override
     public Collection<Item> findByOwnerId(Long ownerId) {

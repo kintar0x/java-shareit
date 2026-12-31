@@ -5,12 +5,16 @@ import ru.practicum.shareit.exception.ValidationException;
 import ru.practicum.shareit.exception.DuplicateEmailException;
 import ru.practicum.shareit.user.User;
 import ru.practicum.shareit.user.storage.UserStorage;
+
 import java.util.Collection;
 
 @Service
 public class UserServiceImpl implements UserService {
     private final UserStorage storage;
-    public UserServiceImpl(UserStorage storage) { this.storage = storage; }
+
+    public UserServiceImpl(UserStorage storage) {
+        this.storage = storage;
+    }
 
     @Override
     public User create(User user) {
@@ -47,9 +51,17 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User findById(Long id) { return storage.findById(id); }
+    public User findById(Long id) {
+        return storage.findById(id);
+    }
+
     @Override
-    public Collection<User> findAll() { return storage.findAll(); }
+    public Collection<User> findAll() {
+        return storage.findAll();
+    }
+
     @Override
-    public void delete(Long id) { storage.delete(id); }
+    public void delete(Long id) {
+        storage.delete(id);
+    }
 }

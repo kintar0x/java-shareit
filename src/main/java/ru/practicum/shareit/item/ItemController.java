@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.item.model.Item;
 import ru.practicum.shareit.item.service.ItemService;
+
 import java.util.List;
 
 @RestController
@@ -20,7 +21,9 @@ import java.util.List;
 public class ItemController {
     private final ItemService service;
 
-    public ItemController(ItemService service) { this.service = service; }
+    public ItemController(ItemService service) {
+        this.service = service;
+    }
 
     @PostMapping
     public ItemDto create(@RequestHeader("X-Sharer-User-Id") Long ownerId,

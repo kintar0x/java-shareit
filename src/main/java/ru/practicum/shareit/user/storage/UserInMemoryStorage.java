@@ -3,6 +3,7 @@ package ru.practicum.shareit.user.storage;
 import org.springframework.stereotype.Repository;
 import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.user.User;
+
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -38,7 +39,9 @@ public class UserInMemoryStorage implements UserStorage {
     }
 
     @Override
-    public Collection<User> findAll() { return users.values(); }
+    public Collection<User> findAll() {
+        return users.values();
+    }
 
     @Override
     public void delete(Long id) {

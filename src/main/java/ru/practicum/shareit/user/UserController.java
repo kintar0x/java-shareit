@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import ru.practicum.shareit.user.dto.UserDto;
 import ru.practicum.shareit.user.service.UserService;
+
 import java.util.List;
 
 @RestController
@@ -18,7 +19,9 @@ import java.util.List;
 public class UserController {
     private final UserService service;
 
-    public UserController(UserService service) { this.service = service; }
+    public UserController(UserService service) {
+        this.service = service;
+    }
 
     @PostMapping
     public UserDto create(@Valid @RequestBody UserDto dto) {
@@ -41,5 +44,7 @@ public class UserController {
     }
 
     @DeleteMapping("/{userId}")
-    public void delete(@PathVariable Long userId) { service.delete(userId); }
+    public void delete(@PathVariable Long userId) {
+        service.delete(userId);
+    }
 }
